@@ -1,0 +1,18 @@
+{
+  "name": "Smart Family Planner",
+  "short_name": "FamilyPlanner",
+  "description": "Aplikasi Jadwal Keluarga, Perencanaan Menu, Daftar Belanja & Tugas Rumah — Rumah Harmonis",
+  "start_url": "/smart-family-planner/",
+  "scope": "/smart-family-planner/",
+  "display": "standalone",
+  "background_color": "#fdf7f2",
+  "theme_color": "#234236",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3652/3652191.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
