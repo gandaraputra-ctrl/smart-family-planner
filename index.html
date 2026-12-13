@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Family Planner — Rumah Harmonis</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#234236" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root {
+      --sage-dark: #234236;
+      --sage-med: #3a6351;
+      --sage-light: #edf4f0;
+      --terracotta: #c86d51;
+      --cream: #fdf7f2;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2924;
+      --muted: #5e6e66;
+      --border: #dce5e0;
+      --green-bg: #d4edda;
+      --green-txt: #155724;
+      --amber-bg: #fff3cd;
+      --amber-txt: #856404;
+      --red-bg: #f8d7da;
+      --red-txt: #721c24;
+      --blue-bg: #dceefb;
+      --blue-txt: #104e8b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* HEADER */
+    .app-header {
+      background: linear-gradient(135deg, var(--sage-dark), var(--sage-med));
+      color: #fff;
+      padding: 16px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .app-header p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #dfece6;
+    }
+
+    .btn-sync {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* CONTAINER & SECTIONS */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--sage-dark);
+      margin-top: 4px;
+    }
+
+    /* CARDS & FORMS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--sage-med);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      background: var(--sage-dark);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-terracotta {
+      width: 100%;
+      padding: 11px;
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* LIST ITEMS */
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-card.done {
+      opacity: 0.65;
+      background: #f9fbfa;
+    }
+
+    .item-card.done .item-title {
+      text-decoration: line-through;
+    }
+
+    .chk-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--sage-med);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chk-btn.checked {
+      background: var(--sage-med);
+    }
+
+    .item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .b-green { background: var(--green-bg); color: var(--green-txt); }
+    .b-amber { background: var(--amber-bg); color: var(--amber-txt); }
+    .b-red { background: var(--red-bg); color: var(--red-txt); }
+    .b-blue { background: var(--blue-bg); color: var(--blue-txt); }
+    .b-sage { background: var(--sage-light); color: var(--sage-dark); }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: #b91c1c;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    /* FILTER PILLS */
+    .pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--sage-dark);
+      color: #fff;
+      border-color: var(--sage-dark);
+    }
+
+    /* MEAL PLANNER SPECIFIC */
+    .day-tabs {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      margin-bottom: 12px;
+    }
+
+    .day-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--sage-dark);
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta);
+    }
+
+    .idea-chip {
+      display: inline-block;
+      background: var(--cream);
+      border: 1px solid #ead7c9;
+      color: #7c3f2c;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      margin: 3px 3px 0 0;
+      cursor: pointer;
+    }
+
+    /* PROGRESS BAR */
+    .prog-wrap {
+      background: #e5ece8;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .prog-fill {
+      background: var(--sage-med);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* KARTU PROMO EROS DI PALING BAWAH HALAMAN (MUNCUL SAAT SCROLL KE BAWAH) */
+    .eros-footer-card {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #0a3622, #124d32);
+      border: 1.5px solid #d4af37;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(10, 54, 34, 0.12);
+    }
+
+    .eros-footer-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .eros-footer-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: #f3d77c;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .eros-footer-title {
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .eros-footer-sub {
+      color: #cfe3d8;
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .eros-footer-cta {
+      background: linear-gradient(135deg, #e5c158, #d4af37);
+      color: #0a3622;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 13px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* BOTTOM NAVIGATION */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px 10px;
+      z-index: 60;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--sage-dark);
+      font-weight: 800;
+    }
+
+    /* MODAL BACKUP */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 400px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR KUNCI PIN PEMBELI -->
+  <div id="pin-lock-screen" style="position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#234236,#3a6351);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#ffffff;padding:28px 24px;border-radius:18px;max-width:360px;width:100%;text-align:center;box-shadow:0 20px 25px -5px rgba(0,0,0,0.28);">
+      <div style="width:54px;height:54px;background:#edf4f0;color:#234236;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px;">🏡</div>
+      <h2 style="margin:0 0 6px;font-size:20px;color:#1f2924;font-weight:800;">Aktivasi Family Planner</h2>
+      <p style="margin:0 0 18px;font-size:13.5px;color:#5e6e66;line-height:1.45;">Masukkan <strong>Kode PIN Pembeli</strong> yang tertera pada panduan Rumah Harmonis untuk membuka aplikasi.</p>
+      <input type="text" id="pin-input" placeholder="MASUKKAN KODE PIN..." style="width:100%;padding:12px 14px;font-size:16px;text-align:center;letter-spacing:2px;font-weight:700;border:2px solid #dce5e0;border-radius:10px;margin-bottom:10px;text-transform:uppercase;">
+      <p id="pin-error" style="display:none;color:#dc2626;font-size:12.5px;margin:0 0 10px;font-weight:600;">Kode PIN salah. Silakan cek panduan pembelian Anda.</p>
+      <button onclick="cekPinAkses()" style="width:100%;padding:12px;background:#234236;color:#ffffff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;">Buka Aplikasi</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div>
+      <h1>Smart Family Planner</h1>
+      <p>Rumah Harmonis • Jadwal, Menu &amp; Rumah Tangga</p>
+    </div>
+    <button class="btn-sync" onclick="bukaModalBackup()">📤 Sync / Backup</button>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== TAB 1: JADWAL KELUARGA ==================== -->
+    <section id="tab-jadwal" class="tab-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Agenda</div>
+          <div class="kpi-val" id="kpi-agenda-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Selesai</div>
+          <div class="kpi-val" id="kpi-agenda-done">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">+ Tambah Jadwal Kegiatan</div>
+        <div class="form-row">
+          <div>
+            <label>Hari</label>
+            <select id="ag-hari">
+              <option>Senin</option><option>Selasa</option><option>Rabu</option>
+              <option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option>
+            </select>
+          </div>
+          <div>
+            <label>Waktu</label>
+            <input type="text" id="ag-waktu" placeholder="Misal: 07:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nama Kegiatan / Agenda</label>
+          <input type="text" id="ag-nama" placeholder="Misal: Antar anak sekolah / Kontrol gigi" />
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Anggota Terlibat</label>
+            <select id="ag-siapa">
+              <option>Keluarga</option>
+              <option>Suami</option>
+              <option>Istri</option>
+              <option>Anak</option>
+              <option>Suami &amp; Istri</option>
+              <option>Istri &amp; Anak</option>
+            </select>
+          </div>
+          <div>
+            <label>Catatan / Lokasi</label>
+            <input type="text" id="ag-catatan" placeholder="Opsional..." />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="tambahAgenda()">Simpan ke Jadwal</button>
+      </div>
+
+      <div class="pills" id="filter-agenda-pills">
+        <button class="pill active" onclick="setFilterAgenda('Semua', this)">Semua</button>
+        <button class="pill" onclick="setFilterAgenda('Keluarga', this)">Keluarga</button>
+        <button class="pill" onclick="setFilterAgenda('Suami', this)">Suami</button>
+        <button class="pill" onclick="setFilterAgenda('Istri', this)">Istri</button>
+        <button class="pill" onclick="setFilterAgenda('Anak', this)">Anak</button>
+      </div>
+
+      <div id="list-agenda"></div>
+    </section>
+
+    <!-- ==================== TAB 2: PERENCANAAN MENU ==================== -->
+    <section id="tab-menu" class="tab-section">
+      <div class="day-tabs" id="meal-day-tabs"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="meal-selected-day-title">Menu Hari Senin</span>
+          <span class="badge b-sage" id="meal-est-badge">Est. Rp 0</span>
+        </div>
+        <div class="form-group">
+          <label>🌅 Sarapan Pagi</label>
+          <input type="text" id="m-pagi" placeholder="Contoh: Nasi goreng kampung + telur" onchange="simpanMenuHari()" />
+        </div>
+        <div class="form-group">
+          <label>☀️ Makan Siang &amp; Bekal</label>
+          <input type="text" id="m-siang" placeholder="Contoh: Ayam goreng lengkuas + sayur asem" onchange="simpanMenuHari()" />
+        </div>
+        <div class="form-group">
+          <label>🌙 Makan Malam</label>
+          <input type="text" id="m-malam" placeholder="Contoh: Sup wortel bakso + tempe mendoan" onchange="simpanMenuHari()" />
+        </div>
+        <div class="form-row">
+          <div>
+            <label>🍎 Camilan / Buah</label>
+            <input type="text" id="m-camilan" placeholder="Pisang / Jus" onchange="simpanMenuHari()" />
+          </div>
+          <div>
+            <label>💰 Est. Biaya (Rp)</label>
+            <input type="number" id="m-biaya" placeholder="50000" onchange="simpanMenuHari()" />
+          </div>
+        </div>
+        <button class="btn-terracotta" onclick="simpanMenuHari(true)">Simpan Rencana Menu</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💡 Bank Ide Masakan (Ketuk untuk isi otomatis)</div>
+        <p style="font-size:11.5px;color:var(--muted);margin:0 0 8px;">Ketuk salah satu ide menu di bawah untuk memasukkannya ke kolom Makan Siang/Malam hari ini:</p>
+        <div id="bank-ide-container"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: DAFTAR BELANJA ==================== -->
+    <section id="tab-belanja" class="tab-section">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Estimasi</div>
+          <div class="kpi-val" id="kpi-shop-total">Rp 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sisa Perlu Dibeli</div>
+          <div class="kpi-val" style="color:var(--terracotta);" id="kpi-shop-sisa">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">+ Tambah Item Belanja</div>
+        <div class="form-row">
+          <div>
+            <label>Kategori</label>
+            <select id="sh-kat">
+              <option>Sayur &amp; Buah</option>
+              <option>Protein &amp; Lauk</option>
+              <option>Bumbu &amp; Sembako</option>
+              <option>Kebutuhan Anak</option>
+              <option>Kebersihan Rumah</option>
+            </select>
+          </div>
+          <div>
+            <label>Nama Barang</label>
+            <input type="text" id="sh-nama" placeholder="Misal: Ayam 1 ekor" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Jumlah / Takaran</label>
+            <input type="text" id="sh-qty" placeholder="Misal: 2 Kg / 1 Pack" />
+          </div>
+          <div>
+            <label>Estimasi Harga (Rp)</label>
+            <input type="number" id="sh-harga" placeholder="35000" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="tambahBelanja()">Tambah ke Daftar Belanja</button>
+      </div>
+
+      <div class="pills" id="filter-shop-pills">
+        <button class="pill active" onclick="setFilterShop('Semua', this)">Semua</button>
+        <button class="pill" onclick="setFilterShop('Belum', this)">Belum Dibeli</button>
+        <button class="pill" onclick="setFilterShop('Sudah', this)">Sudah Dibeli</button>
+      </div>
+
+      <div id="list-belanja"></div>
+    </section>
+
+    <!-- ==================== TAB 4: PEKERJAAN RUMAH ==================== -->
+    <section id="tab-tugas" class="tab-section">
+      <div class="card">
+        <div class="card-title">
+          <span>Progres Kebersihan Rumah</span>
+          <span id="chore-pct-text">0%</span>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-fill" id="chore-prog-bar" style="width:0%"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--muted);">
+          <span id="chore-count-text">0 dari 0 tugas selesai</span>
+          <button onclick="resetTugasHarian()" style="background:none;border:none;color:var(--terracotta);font-weight:700;cursor:pointer;font-size:11.5px;">↻ Reset Centang</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">+ Tambah Tugas Rumah</div>
+        <div class="form-row">
+          <div>
+            <label>Frekuensi</label>
+            <select id="ch-freq">
+              <option>Harian</option>
+              <option>Mingguan</option>
+              <option>Bulanan</option>
+            </select>
+          </div>
+          <div>
+            <label>Penanggung Jawab</label>
+            <select id="ch-pic">
+              <option>Istri</option>
+              <option>Suami</option>
+              <option>Suami &amp; Istri</option>
+              <option>Anak</option>
+              <option>Bersama</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Detail Pekerjaan Rumah</label>
+          <input type="text" id="ch-nama" placeholder="Misal: Sikat kamar mandi / Cuci piring" />
+        </div>
+        <button class="btn-primary" onclick="tambahTugas()">Tambah Tugas</button>
+      </div>
+
+      <div class="pills" id="filter-chore-pills">
+        <button class="pill active" onclick="setFilterChore('Semua', this)">Semua</button>
+        <button class="pill" onclick="setFilterChore('Harian', this)">Harian</button>
+        <button class="pill" onclick="setFilterChore('Mingguan', this)">Mingguan</button>
+        <button class="pill" onclick="setFilterChore('Bulanan', this)">Bulanan</button>
+      </div>
+
+      <div id="list-tugas"></div>
+    </section>
+
+    <!-- ==================== TAB 5: KEBUTUHAN BULANAN ==================== -->
+    <section id="tab-bulanan" class="tab-section">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Anggaran Bulanan</div>
+          <div class="kpi-val" id="kpi-mo-total">Rp 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sisa Belum Lunas</div>
+          <div class="kpi-val" style="color:var(--terracotta);" id="kpi-mo-sisa">Rp 0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">+ Tambah Tagihan / Stok Pokok</div>
+        <div class="form-row">
+          <div>
+            <label>Jenis</label>
+            <select id="mo-jenis">
+              <option>Tagihan Rutin</option>
+              <option>Sembako Pokok</option>
+              <option>Perlengkapan Mandi</option>
+              <option>Kebutuhan Anak</option>
+              <option>Kebersihan Rumah</option>
+            </select>
+          </div>
+          <div>
+            <label>Status Stok</label>
+            <select id="mo-stok">
+              <option>Tagihan Tetap</option>
+              <option>Stok Habis</option>
+              <option>Menipis</option>
+              <option>Stok Aman</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Nama Tagihan / Barang Pokok</label>
+          <input type="text" id="mo-nama" placeholder="Misal: Token Listrik / Beras 10 Kg" />
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Jatuh Tempo / Tgl Beli</label>
+            <input type="text" id="mo-tgl" placeholder="Misal: Tgl 10" />
+          </div>
+          <div>
+            <label>Estimasi Biaya (Rp)</label>
+            <input type="number" id="mo-biaya" placeholder="250000" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="tambahBulanan()">Simpan Kebutuhan Bulanan</button>
+      </div>
+
+      <div id="list-bulanan"></div>
+    </section>
+
+    <!-- KARTU PROMO PRODUK EROS (PALING BAWAH HALAMAN — MUNCUL SAAT SCROLL KE BAWAH) -->
+    <div class="eros-footer-card">
+      <div class="eros-footer-info">
+        <div class="eros-footer-badge">Rekomendasi Rumah Harmonis</div>
+        <div class="eros-footer-title">EROS — Serum Perawatan Pria</div>
+        <div class="eros-footer-sub">Dukung percaya diri &amp; kehangatan hubungan pasangan di rumah.</div>
+      </div>
+      <a href="https://s.id/eros-dewa-cintamu" target="_blank" rel="noopener noreferrer" class="eros-footer-cta">
+        Kenali EROS ›
+      </a>
+    </div>
+
+  </main>
+
+  <!-- MODAL BACKUP / SYNC PASANGAN -->
+  <div id="modal-backup" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;color:var(--sage-dark);font-size:16px;">📤 Sinkronisasi &amp; Backup Data</h3>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 12px;">
+        Salin kode data di bawah ini dan kirim ke WhatsApp pasangan (Suami/Istri) agar mereka bisa memuat jadwal &amp; daftar belanja yang sama di HP-nya.
+      </p>
+      <textarea id="backup-textarea" rows="4" style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:8px;font-size:11px;margin-bottom:10px;"></textarea>
+      <div class="form-row">
+        <button class="btn-primary" onclick="salinDataBackup()">📋 Salin Kode Data</button>
+        <button class="btn-terracotta" onclick="muatDataBackup()">📥 Muat Kode Tempelan</button>
+      </div>
+      <button onclick="tutupModalBackup()" style="width:100%;margin-top:8px;padding:9px;background:#eef2f0;border:none;border-radius:10px;font-weight:600;cursor:pointer;">Tutup</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="gantiTab('jadwal', this)">
+      <span class="ico">📅</span><span>Jadwal</span>
+    </button>
+    <button class="nav-btn" onclick="gantiTab('menu', this)">
+      <span class="ico">🍲</span><span>Menu</span>
+    </button>
+    <button class="nav-btn" onclick="gantiTab('belanja', this)">
+      <span class="ico">🛒</span><span>Belanja</span>
+    </button>
+    <button class="nav-btn" onclick="gantiTab('tugas', this)">
+      <span class="ico">🧹</span><span>Tugas</span>
+    </button>
+    <button class="nav-btn" onclick="gantiTab('bulanan', this)">
+      <span class="ico">📦</span><span>Bulanan</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== 1. KUNCI PIN PEMBELI ====================
+    const DAFTAR_PIN_VALID = ["PLANNER2026", "FAMILY2026", "HARMONIS88"];
+    const KUNCI_PIN = "sfp_akses_terverifikasi_v1";
+
+    if (localStorage.getItem(KUNCI_PIN) === "true") {
+      document.getElementById("pin-lock-screen").style.display = "none";
+    }
+
+    function cekPinAkses() {
+      const val = document.getElementById("pin-input").value.trim().toUpperCase();
+      if (DAFTAR_PIN_VALID.includes(val)) {
+        localStorage.setItem(KUNCI_PIN, "true");
+        document.getElementById("pin-lock-screen").style.display = "none";
+      } else {
+        document.getElementById("pin-error").style.display = "block";
+      }
+    }
+    document.getElementById("pin-input").addEventListener("keypress", (e) => {
+      if (e.key === "Enter") cekPinAkses();
+    });
+
+    // ==================== 2. STATE & DATA AWAL ====================
+    const STORAGE_KEY = "smart_family_planner_data_v1";
+    const HARI_LIST = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+    const BANK_IDE = [
+      "Ayam Goreng Lengkuas + Sayur Asem",
+      "Ikan Nila Goreng + Tumis Kangkung",
+      "Sup Wortel Kentang Bakso + Tahu",
+      "Telur Dadar Padang + Sayur Bening Bayam",
+      "Capcay Sayur Bakso + Tempe Mendoan",
+      "Soto Ayam Bening + Perkedel Kentang",
+      "Pepes Ikan Kembung + Sayur Lodeh",
+      "Orak-Arik Telur Buncis (Menu Hemat)",
+      "Tempe Orek Kecap + Tumis Tauge",
+      "Chicken Katsu Rumahan (Favorit Anak)"
+    ];
+
+    const defaultData = {
+      agenda: [
+        { id: 1, hari: "Senin", waktu: "06:30", nama: "Antar Anak Sekolah & Sarapan", siapa: "Suami & Anak", catatan: "Bawa bekal kotak biru", done: true },
+        { id: 2, hari: "Rabu", waktu: "09:00", nama: "Kontrol Gigi / Kesehatan Rutin", siapa: "Keluarga", catatan: "Klinik Utama Sehat", done: false },
+        { id: 3, hari: "Sabtu", waktu: "08:00", nama: "Belanja Mingguan ke Pasar", siapa: "Suami & Istri", catatan: "Cek tab Belanja", done: false },
+        { id: 4, hari: "Minggu", waktu: "07:00", nama: "Jalan Pagi & Quality Time Keluarga", siapa: "Keluarga", catatan: "Taman Kota", done: false }
+      ],
+      menu: {
+        Senin: { pagi: "Nasi Goreng Kampung + Telur", siang: "Ayam Goreng Lengkuas + Sayur Asem", malam: "Sup Wortel Bakso + Tahu", camilan: "Pisang & Jus Jeruk", biaya: 65000 },
+        Selasa: { pagi: "Roti Bakar Selai Kacang & Susu", siang: "Ikan Nila Goreng + Tumis Kangkung", malam: "Telur Dadar Padang + Sayur Bayam", camilan: "Pepaya Potong", biaya: 55000 },
+        Rabu: { pagi: "Bubur Ayam Rumahan Praktis", siang: "Semur Daging Sapi & Kentang", malam: "Capcay Sayur + Tempe Mendoan", camilan: "Apel & Kacang Rebus", biaya: 85000 },
+        Kamis: { pagi: "Omelet Sayur Keju + Teh Hangat", siang: "Soto Ayam Bening + Perkedel", malam: "Pecel Lele + Sambal Terasi", camilan: "Semangka Segar", biaya: 50000 },
+        Jumat: { pagi: "Nasi Uduk Rice Cooker + Bihun", siang: "Pepes Ikan Kembung + Sayur Lodeh", malam: "Nasi Bakar Ayam Suwir", camilan: "Jeruk & Biskuit", biaya: 55000 },
+        Sabtu: { pagi: "Pancake Pisang Oat & Madu", siang: "Sate Ayam Teflon + Lontong", malam: "Sop Bakso Kuah Hangat", camilan: "Puding Cokelat", biaya: 60000 },
+        Minggu: { pagi: "Mie Goreng Spesial Rumahan", siang: "Makan Siang Keluarga (Bebas)", malam: "Cah Brokoli Sapi Lada Hitam", camilan: "Salad Buah Segar", biaya: 75000 }
+      },
+      belanja: [
+        { id: 1, kat: "Protein & Lauk", nama: "Ayam Potong Segar", qty: "1 Ekor", harga: 38000, done: true },
+        { id: 2, kat: "Protein & Lauk", nama: "Telur Ayam Negeri", qty: "2 Kg", harga: 56000, done: true },
+        { id: 3, kat: "Sayur & Buah", nama: "Bayam, Kangkung & Brokoli", qty: "3 Pack", harga: 30000, done: false },
+        { id: 4, kat: "Bumbu & Sembako", nama: "Bawang Merah, Putih & Cabai", qty: "1 Paket", harga: 35000, done: false },
+        { id: 5, kat: "Kebutuhan Anak", nama: "Susu UHT / Susu Anak", qty: "2 Kotak", harga: 90000, done: false }
+      ],
+      tugas: [
+        { id: 1, freq: "Harian", pic: "Istri", nama: "Cuci piring & bersihkan meja kompor", done: true },
+        { id: 2, freq: "Harian", pic: "Suami", nama: "Buang sampah rumah tangga pagi hari", done: true },
+        { id: 3, freq: "Harian", pic: "Suami & Istri", nama: "Rapikan tempat tidur & buka jendela", done: false },
+        { id: 4, freq: "Mingguan", pic: "Suami", nama: "Sikat kamar mandi & pel lantai rumah", done: false },
+        { id: 5, freq: "Mingguan", pic: "Istri", nama: "Ganti sprei & sortir stok kulkas", done: false },
+        { id: 6, freq: "Bulanan", pic: "Suami", nama: "Bersihkan filter AC, kipas & kaca jendela", done: false }
+      ],
+      bulanan: [
+        { id: 1, jenis: "Tagihan Rutin", stok: "Tagihan Tetap", nama: "Token Listrik / Tagihan PLN", tgl: "Tgl 05", biaya: 350000, lunas: true },
+        { id: 2, jenis: "Tagihan Rutin", stok: "Tagihan Tetap", nama: "Internet WiFi Rumah", tgl: "Tgl 15", biaya: 320000, lunas: false },
+        { id: 3, jenis: "Sembako Pokok", stok: "Menipis", nama: "Beras 10 Kg, Minyak Goreng & Gula", tgl: "Tgl 25", biaya: 260000, lunas: false },
+        { id: 4, jenis: "Perlengkapan Mandi", stok: "Stok Habis", nama: "Sabun, Sampo, Pasta Gigi & Tisu", tgl: "Tgl 25", biaya: 145000, lunas: false }
+      ]
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    const rp = (n) => "Rp " + (Number(n) || 0).toLocaleString("id-ID");
+
+    // ==================== 3. NAVIGASI TAB ====================
+    function gantiTab(tabName, btn) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== 4. LOGIKA JADWAL KELUARGA ====================
+    let filterAgenda = "Semua";
+    function setFilterAgenda(val, btn) {
+      filterAgenda = val;
+      document.querySelectorAll("#filter-agenda-pills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderAgenda();
+    }
+
+    function tambahAgenda() {
+      const hari = document.getElementById("ag-hari").value;
+      const waktu = document.getElementById("ag-waktu").value.trim() || "Fleksibel";
+      const nama = document.getElementById("ag-nama").value.trim();
+      const siapa = document.getElementById("ag-siapa").value;
+      const catatan = document.getElementById("ag-catatan").value.trim();
+      if (!nama) return alert("Isi nama kegiatan terlebih dahulu.");
+
+      appData.agenda.unshift({ id: Date.now(), hari, waktu, nama, siapa, catatan, done: false });
+      document.getElementById("ag-nama").value = "";
+      document.getElementById("ag-catatan").value = "";
+      saveState();
+      renderAgenda();
+    }
+
+    function toggleAgenda(id) {
+      const item = appData.agenda.find(a => a.id === id);
+      if (item) item.done = !item.done;
+      saveState();
+      renderAgenda();
+    }
+
+    function hapusAgenda(id) {
+      appData.agenda = appData.agenda.filter(a => a.id !== id);
+      saveState();
+      renderAgenda();
+    }
+
+    function renderAgenda() {
+      const list = document.getElementById("list-agenda");
+      const filtered = appData.agenda.filter(a => filterAgenda === "Semua" || a.siapa.includes(filterAgenda));
+      document.getElementById("kpi-agenda-total").textContent = appData.agenda.length + " Agenda";
+      document.getElementById("kpi-agenda-done").textContent = appData.agenda.filter(a => a.done).length + " Selesai";
+
+      list.innerHTML = filtered.map(a => `
+        <div class="item-card ${a.done ? 'done' : ''}">
+          <button class="chk-btn ${a.done ? 'checked' : ''}" onclick="toggleAgenda(${a.id})">${a.done ? '✓' : ''}</button>
+          <div class="item-body">
+            <div class="item-title">${a.nama}</div>
+            <div class="item-meta">${a.hari} • ${a.waktu} ${a.catatan ? '— ' + a.catatan : ''}</div>
+            <span class="badge b-blue">${a.siapa}</span>
+            <span class="badge ${a.done ? 'b-green' : 'b-amber'}">${a.done ? 'Selesai' : 'Terjadwal'}</span>
+          </div>
+          <button class="del-btn" onclick="hapusAgenda(${a.id})">✕</button>
+        </div>
+      `).join("") || `<p style="text-align:center;color:var(--muted);font-size:13px;">Belum ada agenda pada filter ini.</p>`;
+    }
+
+    // ==================== 5. LOGIKA PERENCANAAN MENU ====================
+    let selectedDay = "Senin";
+    function initMenuTab() {
+      const tabs = document.getElementById("meal-day-tabs");
+      tabs.innerHTML = HARI_LIST.map(h => `
+        <button class="day-btn ${h === selectedDay ? 'active' : ''}" onclick="pilihHariMenu('${h}', this)">${h}</button>
+      `).join("");
+
+      const bank = document.getElementById("bank-ide-container");
+      bank.innerHTML = BANK_IDE.map(ide => `
+        <span class="idea-chip" onclick="pakaiIdeMenu('${ide}')">+ ${ide}</span>
+      `).join("");
+
+      muatFormMenuHari();
+    }
+
+    function pilihHariMenu(hari, btn) {
+      selectedDay = hari;
+      document.querySelectorAll(".day-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      muatFormMenuHari();
+    }
+
+    function muatFormMenuHari() {
+      const m = appData.menu[selectedDay] || { pagi: "", siang: "", malam: "", camilan: "", biaya: 0 };
+      document.getElementById("meal-selected-day-title").textContent = "Menu Hari " + selectedDay;
+      document.getElementById("m-pagi").value = m.pagi;
+      document.getElementById("m-siang").value = m.siang;
+      document.getElementById("m-malam").value = m.malam;
+      document.getElementById("m-camilan").value = m.camilan;
+      document.getElementById("m-biaya").value = m.biaya || "";
+      document.getElementById("meal-est-badge").textContent = "Est. " + rp(m.biaya);
+    }
+
+    function simpanMenuHari(showNotif = false) {
+      const biaya = Number(document.getElementById("m-biaya").value) || 0;
+      appData.menu[selectedDay] = {
+        pagi: document.getElementById("m-pagi").value,
+        siang: document.getElementById("m-siang").value,
+        malam: document.getElementById("m-malam").value,
+        camilan: document.getElementById("m-camilan").value,
+        biaya
+      };
+      document.getElementById("meal-est-badge").textContent = "Est. " + rp(biaya);
+      saveState();
+      if (showNotif) alert("Rencana menu hari " + selectedDay + " tersimpan!");
+    }
+
+    function pakaiIdeMenu(ide) {
+      const siangInput = document.getElementById("m-siang");
+      const malamInput = document.getElementById("m-malam");
+      if (!siangInput.value) siangInput.value = ide;
+      else malamInput.value = ide;
+      simpanMenuHari();
+    }
+
+    // ==================== 6. LOGIKA DAFTAR BELANJA ====================
+    let filterShop = "Semua";
+    function setFilterShop(val, btn) {
+      filterShop = val;
+      document.querySelectorAll("#filter-shop-pills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderBelanja();
+    }
+
+    function tambahBelanja() {
+      const kat = document.getElementById("sh-kat").value;
+      const nama = document.getElementById("sh-nama").value.trim();
+      const qty = document.getElementById("sh-qty").value.trim() || "1 Pcs";
+      const harga = Number(document.getElementById("sh-harga").value) || 0;
+      if (!nama) return alert("Isi nama barang belanjaan.");
+
+      appData.belanja.unshift({ id: Date.now(), kat, nama, qty, harga, done: false });
+      document.getElementById("sh-nama").value = "";
+      document.getElementById("sh-qty").value = "";
+      document.getElementById("sh-harga").value = "";
+      saveState();
+      renderBelanja();
+    }
+
+    function toggleBelanja(id) {
+      const item = appData.belanja.find(b => b.id === id);
+      if (item) item.done = !item.done;
+      saveState();
+      renderBelanja();
+    }
+
+    function hapusBelanja(id) {
+      appData.belanja = appData.belanja.filter(b => b.id !== id);
+      saveState();
+      renderBelanja();
+    }
+
+    function renderBelanja() {
+      const total = appData.belanja.reduce((s, b) => s + b.harga, 0);
+      const sisa = appData.belanja.filter(b => !b.done).reduce((s, b) => s + b.harga, 0);
+      document.getElementById("kpi-shop-total").textContent = rp(total);
+      document.getElementById("kpi-shop-sisa").textContent = rp(sisa);
+
+      const filtered = appData.belanja.filter(b => {
+        if (filterShop === "Belum") return !b.done;
+        if (filterShop === "Sudah") return b.done;
+        return true;
+      });
+
+      document.getElementById("list-belanja").innerHTML = filtered.map(b => `
+        <div class="item-card ${b.done ? 'done' : ''}">
+          <button class="chk-btn ${b.done ? 'checked' : ''}" onclick="toggleBelanja(${b.id})">${b.done ? '✓' : ''}</button>
+          <div class="item-body">
+            <div class="item-title">${b.nama} (${b.qty})</div>
+            <div class="item-meta">Est. Harga: <strong>${rp(b.harga)}</strong></div>
+            <span class="badge b-sage">${b.kat}</span>
+            <span class="badge ${b.done ? 'b-green' : 'b-amber'}">${b.done ? 'Sudah Dibeli' : 'Belum Dibeli'}</span>
+          </div>
+          <button class="del-btn" onclick="hapusBelanja(${b.id})">✕</button>
+        </div>
+      `).join("") || `<p style="text-align:center;color:var(--muted);font-size:13px;">Daftar belanja kosong.</p>`;
+    }
+
+    // ==================== 7. LOGIKA PEKERJAAN RUMAH ====================
+    let filterChore = "Semua";
+    function setFilterChore(val, btn) {
+      filterChore = val;
+      document.querySelectorAll("#filter-chore-pills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderTugas();
+    }
+
+    function tambahTugas() {
+      const freq = document.getElementById("ch-freq").value;
+      const pic = document.getElementById("ch-pic").value;
+      const nama = document.getElementById("ch-nama").value.trim();
+      if (!nama) return alert("Isi detail pekerjaan rumah.");
+
+      appData.tugas.unshift({ id: Date.now(), freq, pic, nama, done: false });
+      document.getElementById("ch-nama").value = "";
+      saveState();
+      renderTugas();
+    }
+
+    function toggleTugas(id) {
+      const item = appData.tugas.find(t => t.id === id);
+      if (item) item.done = !item.done;
+      saveState();
+      renderTugas();
+    }
+
+    function hapusTugas(id) {
+      appData.tugas = appData.tugas.filter(t => t.id !== id);
+      saveState();
+      renderTugas();
+    }
+
+    function resetTugasHarian() {
+      if (!confirm("Reset semua tanda centang pekerjaan rumah menjadi belum selesai?")) return;
+      appData.tugas.forEach(t => t.done = false);
+      saveState();
+      renderTugas();
+    }
+
+    function renderTugas() {
+      const total = appData.tugas.length;
+      const done = appData.tugas.filter(t => t.done).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById("chore-pct-text").textContent = pct + "%";
+      document.getElementById("chore-prog-bar").style.width = pct + "%";
+      document.getElementById("chore-count-text").textContent = `${done} dari ${total} tugas selesai`;
+
+      const filtered = appData.tugas.filter(t => filterChore === "Semua" || t.freq === filterChore);
+      document.getElementById("list-tugas").innerHTML = filtered.map(t => `
+        <div class="item-card ${t.done ? 'done' : ''}">
+          <button class="chk-btn ${t.done ? 'checked' : ''}" onclick="toggleTugas(${t.id})">${t.done ? '✓' : ''}</button>
+          <div class="item-body">
+            <div class="item-title">${t.nama}</div>
+            <span class="badge b-blue">${t.freq}</span>
+            <span class="badge b-amber">PIC: ${t.pic}</span>
+          </div>
+          <button class="del-btn" onclick="hapusTugas(${t.id})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 8. LOGIKA KEBUTUHAN BULANAN ====================
+    function tambahBulanan() {
+      const jenis = document.getElementById("mo-jenis").value;
+      const stok = document.getElementById("mo-stok").value;
+      const nama = document.getElementById("mo-nama").value.trim();
+      const tgl = document.getElementById("mo-tgl").value.trim() || "Akhir Bulan";
+      const biaya = Number(document.getElementById("mo-biaya").value) || 0;
+      if (!nama) return alert("Isi nama tagihan atau kebutuhan pokok.");
+
+      appData.bulanan.unshift({ id: Date.now(), jenis, stok, nama, tgl, biaya, lunas: false });
+      document.getElementById("mo-nama").value = "";
+      document.getElementById("mo-tgl").value = "";
+      document.getElementById("mo-biaya").value = "";
+      saveState();
+      renderBulanan();
+    }
+
+    function toggleBulanan(id) {
+      const item = appData.bulanan.find(m => m.id === id);
+      if (item) item.lunas = !item.lunas;
+      saveState();
+      renderBulanan();
+    }
+
+    function hapusBulanan(id) {
+      appData.bulanan = appData.bulanan.filter(m => m.id !== id);
+      saveState();
+      renderBulanan();
+    }
+
+    function renderBulanan() {
+      const total = appData.bulanan.reduce((s, m) => s + m.biaya, 0);
+      const sisa = appData.bulanan.filter(m => !m.lunas).reduce((s, m) => s + m.biaya, 0);
+      document.getElementById("kpi-mo-total").textContent = rp(total);
+      document.getElementById("kpi-mo-sisa").textContent = rp(sisa);
+
+      document.getElementById("list-bulanan").innerHTML = appData.bulanan.map(m => {
+        const stokClass = m.stok === "Stok Habis" ? "b-red" : (m.stok === "Menipis" ? "b-amber" : "b-sage");
+        return `
+          <div class="item-card ${m.lunas ? 'done' : ''}">
+            <button class="chk-btn ${m.lunas ? 'checked' : ''}" onclick="toggleBulanan(${m.id})">${m.lunas ? '✓' : ''}</button>
+            <div class="item-body">
+              <div class="item-title">${m.nama}</div>
+              <div class="item-meta">Jadwal: ${m.tgl} • Biaya: <strong>${rp(m.biaya)}</strong></div>
+              <span class="badge ${stokClass}">${m.stok}</span>
+              <span class="badge ${m.lunas ? 'b-green' : 'b-amber'}">${m.lunas ? 'Lunas / Terbeli' : 'Belum Dibayar'}</span>
+            </div>
+            <button class="del-btn" onclick="hapusBulanan(${m.id})">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== 9. BACKUP & SINKRONISASI PASANGAN ====================
+    function bukaModalBackup() {
+      document.getElementById("backup-textarea").value = JSON.stringify(appData);
+      document.getElementById("modal-backup").style.display = "flex";
+    }
+    function tutupModalBackup() {
+      document.getElementById("modal-backup").style.display = "none";
+    }
+    function salinDataBackup() {
+      const ta = document.getElementById("backup-textarea");
+      ta.select();
+      navigator.clipboard.writeText(ta.value);
+      alert("Kode data berhasil disalin! Silakan kirim lewat WhatsApp ke pasangan.");
+    }
+    function muatDataBackup() {
+      try {
+        const raw = document.getElementById("backup-textarea").value.trim();
+        const parsed = JSON.parse(raw);
+        if (parsed.agenda && parsed.menu && parsed.belanja) {
+          appData = parsed;
+          saveState();
+          renderAgenda();
+          initMenuTab();
+          renderBelanja();
+          renderTugas();
+          renderBulanan();
+          tutupModalBackup();
+          alert("Data dari pasangan berhasil dimuat!");
+        } else {
+          alert("Format kode data tidak valid.");
+        }
+      } catch (e) {
+        alert("Gagal membaca kode data. Pastikan seluruh teks tersalin utuh.");
+      }
+    }
+
+    // INIT ALL
+    renderAgenda();
+    initMenuTab();
+    renderBelanja();
+    renderTugas();
+    renderBulanan();
+  </script>
+</body>
+</html>
